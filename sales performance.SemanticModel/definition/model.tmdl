@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["ecommerce_sales_data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table ecommerce_sales_data
+ref table DateTableTemplate_d6b728e9-3844-472c-8bcd-b809e31c7d24
+ref table LocalDateTable_b93f0214-449b-4ebc-bf6d-4776a54bbb9a
+ref table Calendar
+ref table _site_measures
+
+ref cultureInfo en-US
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "sales performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5540c10b-94d8-4a9a-8ed7-455b88964139"
+  }
+}

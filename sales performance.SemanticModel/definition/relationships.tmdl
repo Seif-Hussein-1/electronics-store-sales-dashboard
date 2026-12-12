@@ -1,0 +1,9 @@
+relationship 445266ce-be57-4ded-8ef3-e3e997c4a1db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ecommerce_sales_data.'Order Date'
+	toColumn: LocalDateTable_b93f0214-449b-4ebc-bf6d-4776a54bbb9a.Date
+
+relationship Sales_Calendar
+	fromColumn: ecommerce_sales_data.'Order Date'
+	toColumn: Calendar.Date
+

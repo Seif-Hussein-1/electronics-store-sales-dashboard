@@ -1,0 +1,77 @@
+table Calendar
+	lineageTag: 070273d9-380f-44c3-991b-b3999cc7d48a
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: c1be7ce0-d4c2-4fac-b75d-eff12288626f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 019b6019-bd0b-49ae-9218-35e548e69360
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Quarter
+		dataType: string
+		lineageTag: 94ebc371-a3ae-4b40-b043-3156c9335afc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fc98bea-0c9c-490a-970f-e5289f42b033
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 9b4dfaa5-6263-4b06-97b6-cd295076e80f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+	column 'Year Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7c4e1e98-5f48-4890-a108-c5703ae3b94f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Number]
+
+	column 'Month Year'
+		dataType: string
+		lineageTag: 4b1d948e-beda-4b07-bc15-16bba3665e23
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+		sortByColumn: 'Year Month Number'
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+					CALENDAR(
+						DATE(YEAR(MIN(ecommerce_sales_data[Order Date])), 1, 1),
+						DATE(YEAR(MAX(ecommerce_sales_data[Order Date])), 12, 31)
+					),
+					"Year", YEAR([Date]),
+					"Quarter", "Q" & QUARTER([Date]),
+					"Month Number", MONTH([Date]),
+					"Month Name", FORMAT([Date], "MMM", "en-US"),
+					"Year Month Number", YEAR([Date]) * 100 + MONTH([Date]),
+					"Month Year", FORMAT([Date], "MMM yyyy", "en-US")
+				)
+

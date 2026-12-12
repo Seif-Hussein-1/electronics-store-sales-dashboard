@@ -1,0 +1,133 @@
+table _site_measures
+	lineageTag: 4dcaa36d-bea6-4d71-8e4c-f2c1984859ff
+
+	measure 'Total Sales' = ```
+			SUM(ecommerce_sales_data[Sales])
+			
+			```
+		formatString: 0.00
+		lineageTag: b828f114-5785-4ea1-bba0-6415050af48f
+
+	measure 'Total Profit' = ```
+			SUM(ecommerce_sales_data[Profit])
+			
+			```
+		lineageTag: 2ae8164a-a409-400d-9054-8d72af42f175
+
+	measure 'Total Quantity' = ```
+			SUM(ecommerce_sales_data[Quantity])
+			
+			```
+		lineageTag: 9a695cd1-24cd-4398-a852-357e31bbac96
+
+	measure 'Total Orders' = ```
+			COUNTROWS(ecommerce_sales_data)
+			
+			```
+		lineageTag: 97823a6f-7774-4ac1-ad43-4d8e3e9ed807
+
+	measure 'Profit Margin %' = ```
+			DIVIDE([Total Profit], [Total Sales])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5726bb8b-be5d-4bbf-b02c-251987f91f26
+
+	measure 'Avg Order Value' = ```
+			DIVIDE([Total Sales], [Total Orders])
+			
+			```
+		lineageTag: 8376a8a2-754b-44ff-b7f6-0216a00f0f5a
+
+	measure 'Avg Selling Price' = ```
+			DIVIDE([Total Sales], [Total Quantity])
+			
+			```
+		lineageTag: b1e9ebdb-b142-4cc6-82af-775cbb2fee96
+
+	measure 'Avg Profit per Order' = ```
+			DIVIDE([Total Profit], [Total Orders])
+			
+			```
+		lineageTag: 4d02a224-ed5e-47a3-9f61-6d61a1c9efa4
+
+	measure 'Sales LM' = ```
+			CALCULATE([Total Sales], DATEADD('Calendar'[Date], -1, MONTH))
+			
+			```
+		lineageTag: 2ef6c3bf-ed28-4f1f-b295-984c38fb96d0
+
+	measure 'Sales MoM %' = ```
+			IF(HASONEVALUE('Calendar'[Month Year]), DIVIDE([Total Sales] - [Sales LM], [Sales LM]), BLANK())
+			
+			```
+		lineageTag: c8602e16-5911-43a2-ac59-6d0cd5eb4782
+
+	measure 'Sales LY' = ```
+			CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
+			
+			```
+		lineageTag: c41e7444-c715-4c23-ae1b-3013ebb8b517
+
+	measure 'Sales YoY %' = ```
+			VAR CurrentYear = MAX('Calendar'[Year]) VAR ThisYear = CALCULATE([Total Sales], 'Calendar'[Year] = CurrentYear) VAR LastYear = CALCULATE([Total Sales], 'Calendar'[Year] = CurrentYear - 1) RETURN DIVIDE(ThisYear - LastYear, LastYear)
+			
+			```
+		lineageTag: 658557c1-f4cd-491f-ab16-bb6f294d78c7
+
+	measure 'Profit YoY %' = ```
+			VAR CurrentYear = MAX('Calendar'[Year]) VAR ThisYear = CALCULATE([Total Profit], 'Calendar'[Year] = CurrentYear) VAR LastYear = CALCULATE([Total Profit], 'Calendar'[Year] = CurrentYear - 1) RETURN DIVIDE(ThisYear - LastYear, LastYear)
+			
+			```
+		lineageTag: e60f4c5a-5090-46bb-b98a-2db458ec4229
+
+	measure 'Sales YoY Arrow' = ```
+			IF(ISBLANK([Sales YoY %]), "", IF([Sales YoY %] > 0, "▲", IF([Sales YoY %] < 0, "▼", "●")))
+			
+			```
+		lineageTag: 0c0c6935-6cba-426e-bb6d-c6d3dda47ed9
+
+	measure 'Sales YTD' = ```
+			TOTALYTD([Total Sales], 'Calendar'[Date])
+			
+			```
+		lineageTag: 032d5a82-5cd5-4779-9aa3-24d84e5027ad
+
+	measure 'Sales Share %' = ```
+			DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED()))
+			
+			```
+		lineageTag: 1f3e8d33-ea1e-4211-81bb-11008a51c8e1
+
+	measure 'Top Product' = ```
+			MAXX(TOPN(1, ALLSELECTED(ecommerce_sales_data[Product Name]), [Total Sales], DESC), ecommerce_sales_data[Product Name])
+			
+			```
+		lineageTag: cd8ec4e5-959c-463a-b05d-2f6d0699e9a1
+
+	measure 'Top Category' = ```
+			MAXX(TOPN(1, ALLSELECTED(ecommerce_sales_data[Category]), [Total Sales], DESC), ecommerce_sales_data[Category])
+			
+			```
+		lineageTag: 861c5830-971a-4ebf-a685-cadb00d99bf0
+
+	measure 'Top Region' = ```
+			MAXX(TOPN(1, ALLSELECTED(ecommerce_sales_data[Region]), [Total Sales], DESC), ecommerce_sales_data[Region])
+			
+			```
+		lineageTag: 211c2bf3-4e4e-4983-ae64-41a52f2bae1d
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 8ecba903-5084-49c4-8422-3471c514fb6f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _site_measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+

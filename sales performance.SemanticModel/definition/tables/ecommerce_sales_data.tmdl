@@ -1,0 +1,83 @@
+table ecommerce_sales_data
+	lineageTag: 392052c5-55d9-44fc-9f5d-4921eab3f386
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 71d24f9d-9db3-4d8f-85d6-2a7448d431c9
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		variation Variation
+			isDefault
+			relationship: 445266ce-be57-4ded-8ef3-e3e997c4a1db
+			defaultHierarchy: LocalDateTable_b93f0214-449b-4ebc-bf6d-4776a54bbb9a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: dbd0c85b-a141-47ff-b699-44c8dfc24d43
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 88d21612-4bbb-4d72-b407-0629e21a3221
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 6f5a111f-ba74-4c6f-8f5d-de88f21b3a53
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c7709bd-14da-46da-950d-d2e1172c8db4
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b6ae129-cbeb-42c1-b9d4-a9ecf8ab2ca5
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: double
+		lineageTag: 7574253a-cb2b-4034-a950-895c9e331914
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ecommerce_sales_data = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("E:\ecommerce_sales_data.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order Date", type date}, {"Product Name", type text}, {"Category", type text}, {"Region", type text}, {"Quantity", Int64.Type}, {"Sales", Int64.Type}, {"Profit", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
