@@ -28,3 +28,4 @@ A practice project built on public data from Kaggle.
 Open `sales performance.pbip` in Power BI Desktop with the Power BI Project (PBIP) preview feature turned on.
 
 The semantic model imports `ecommerce_sales_data` from a local CSV path. To refresh the data, point that Power Query step at your own copy of the dataset.
+The dataset is included in this repo at `data/ecommerce_sales_data.csv`; to refresh, point the model's `File.Contents("E:\ecommerce_sales_data.csv")` source at the absolute path of your local copy of that file.
